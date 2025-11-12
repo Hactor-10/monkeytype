@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { generateWords } from '../data/words';
 import TestResult from './TestResult';
+import { Button } from './ui/button';
 
 const TypingTest = () => {
   const [timeMode, setTimeMode] = useState(30);
@@ -181,16 +182,16 @@ const TypingTest = () => {
           <div className="text-yellow-500 font-bold text-xl">monkeytype</div>
         </div>
         <div className="flex items-center space-x-4 text-gray-500">
-          <button className="hover:text-yellow-500 transition-colors">
+          <Button variant="ghost" size="icon" className="hover:text-yellow-500 hover:bg-transparent">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
-          </button>
-          <button className="hover:text-yellow-500 transition-colors">
+          </Button>
+          <Button variant="ghost" size="icon" className="hover:text-yellow-500 hover:bg-transparent">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -212,34 +213,35 @@ const TypingTest = () => {
       <div className="w-full max-w-4xl">
         {/* Mode Selector */}
         <div className="flex items-center justify-center space-x-2 mb-8">
-          <button className="px-3 py-1 text-yellow-500 rounded hover:bg-gray-700/50 transition-colors">
+          <Button variant="ghost" className="text-yellow-500 hover:bg-gray-700/50 hover:text-yellow-500">
             time
-          </button>
-          <button className="px-3 py-1 text-gray-600 rounded hover:text-gray-400 transition-colors">
+          </Button>
+          <Button variant="ghost" className="text-gray-600 hover:text-gray-400 hover:bg-gray-700/50">
             words
-          </button>
-          <button className="px-3 py-1 text-gray-600 rounded hover:text-gray-400 transition-colors">
+          </Button>
+          <Button variant="ghost" className="text-gray-600 hover:text-gray-400 hover:bg-gray-700/50">
             quote
-          </button>
-          <button className="px-3 py-1 text-gray-600 rounded hover:text-gray-400 transition-colors">
+          </Button>
+          <Button variant="ghost" className="text-gray-600 hover:text-gray-400 hover:bg-gray-700/50">
             zen
-          </button>
+          </Button>
         </div>
 
         {/* Time Selector */}
         <div className="flex items-center justify-center space-x-2 mb-12">
           {[15, 30, 60, 120].map((time) => (
-            <button
+            <Button
               key={time}
+              variant="ghost"
               onClick={() => setTimeMode(time)}
-              className={`px-3 py-1 rounded transition-colors ${
+              className={`transition-colors ${
                 timeMode === time
-                  ? 'text-yellow-500'
+                  ? 'text-yellow-500 hover:text-yellow-500'
                   : 'text-gray-600 hover:text-gray-400'
-              }`}
+              } hover:bg-gray-700/50`}
             >
               {time}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -277,20 +279,22 @@ const TypingTest = () => {
         {/* Timer and Restart */}
         <div className="flex items-center justify-center space-x-4 text-gray-500">
           <div className="text-2xl font-bold text-yellow-500">{timeLeft}</div>
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={resetTest}
-            className="p-2 hover:text-yellow-500 transition-colors"
+            className="hover:text-yellow-500 hover:bg-transparent"
           >
             <RotateCcw className="w-6 h-6" />
-          </button>
+          </Button>
         </div>
       </div>
 
       {/* Footer */}
       <div className="absolute bottom-0 left-0 right-0 flex items-center justify-center space-x-4 px-8 py-6 text-gray-600 text-sm">
-        <button className="hover:text-gray-400 transition-colors">contact</button>
-        <button className="hover:text-gray-400 transition-colors">support</button>
-        <button className="hover:text-gray-400 transition-colors">settings</button>
+        <Button variant="ghost" className="hover:text-gray-400 hover:bg-transparent text-gray-600">contact</Button>
+        <Button variant="ghost" className="hover:text-gray-400 hover:bg-transparent text-gray-600">support</Button>
+        <Button variant="ghost" className="hover:text-gray-400 hover:bg-transparent text-gray-600">settings</Button>
       </div>
     </div>
   );

@@ -1,5 +1,8 @@
 import React from 'react';
 import { RotateCcw, Award, Target, Clock } from 'lucide-react';
+import { Button } from './ui/button';
+import { Card, CardContent } from './ui/card';
+import { Separator } from './ui/separator';
 
 const TestResult = ({ stats, onRestart, timeMode }) => {
   return (
@@ -10,16 +13,16 @@ const TestResult = ({ stats, onRestart, timeMode }) => {
           <div className="text-yellow-500 font-bold text-xl">monkeytype</div>
         </div>
         <div className="flex items-center space-x-4 text-gray-500">
-          <button className="hover:text-yellow-500 transition-colors">
+          <Button variant="ghost" size="icon" className="hover:text-yellow-500 hover:bg-transparent">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
-          </button>
-          <button className="hover:text-yellow-500 transition-colors">
+          </Button>
+          <Button variant="ghost" size="icon" className="hover:text-yellow-500 hover:bg-transparent">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -66,45 +69,48 @@ const TestResult = ({ stats, onRestart, timeMode }) => {
           </div>
         </div>
 
-        <div className="bg-[#2c2e31] rounded-lg p-6 mb-8">
-          <div className="grid grid-cols-2 gap-6">
-            <div className="flex justify-between items-center">
-              <span className="text-gray-500">Raw WPM</span>
-              <span className="text-gray-300 font-mono">{stats.rawWpm}</span>
+        <Card className="bg-[#2c2e31] border-none mb-8">
+          <CardContent className="p-6">
+            <div className="grid grid-cols-2 gap-6">
+              <div className="flex justify-between items-center">
+                <span className="text-gray-500">Raw WPM</span>
+                <span className="text-gray-300 font-mono">{stats.rawWpm}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-gray-500">Characters</span>
+                <span className="text-gray-300 font-mono">
+                  {stats.correctChars}/{stats.incorrectChars}/0/0
+                </span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-gray-500">Consistency</span>
+                <span className="text-gray-300 font-mono">--</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-gray-500">Time</span>
+                <span className="text-gray-300 font-mono">{stats.timeElapsed}s</span>
+              </div>
             </div>
-            <div className="flex justify-between items-center">
-              <span className="text-gray-500">Characters</span>
-              <span className="text-gray-300 font-mono">
-                {stats.correctChars}/{stats.incorrectChars}/0/0
-              </span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-gray-500">Consistency</span>
-              <span className="text-gray-300 font-mono">--</span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-gray-500">Time</span>
-              <span className="text-gray-300 font-mono">{stats.timeElapsed}s</span>
-            </div>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
 
         <div className="flex items-center justify-center space-x-4">
-          <button
+          <Button
             onClick={onRestart}
-            className="flex items-center space-x-2 px-6 py-3 bg-yellow-500 text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition-all transform hover:scale-105"
+            className="flex items-center space-x-2 bg-yellow-500 text-gray-900 font-semibold hover:bg-yellow-400 transition-all transform hover:scale-105"
+            size="lg"
           >
             <RotateCcw className="w-5 h-5" />
             <span>Next Test</span>
-          </button>
+          </Button>
         </div>
       </div>
 
       {/* Footer */}
       <div className="absolute bottom-0 left-0 right-0 flex items-center justify-center space-x-4 px-8 py-6 text-gray-600 text-sm">
-        <button className="hover:text-gray-400 transition-colors">contact</button>
-        <button className="hover:text-gray-400 transition-colors">support</button>
-        <button className="hover:text-gray-400 transition-colors">settings</button>
+        <Button variant="ghost" className="hover:text-gray-400 hover:bg-transparent text-gray-600">contact</Button>
+        <Button variant="ghost" className="hover:text-gray-400 hover:bg-transparent text-gray-600">support</Button>
+        <Button variant="ghost" className="hover:text-gray-400 hover:bg-transparent text-gray-600">settings</Button>
       </div>
     </div>
   );
